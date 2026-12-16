@@ -1,0 +1,41 @@
+{
+  "dataset_name": "MathProof AI Unified Multi-Tier Lean 4 Dataset",
+  "collected_at_utc": "2026-12-10T03:10:55.292260+00:00",
+  "total_processed_records": 754,
+  "undergraduate_benchmark_count": 350,
+  "difficulties": {
+    "Intermediate": 319,
+    "Basic": 305,
+    "Advanced": 130
+  },
+  "domains": {
+    "Algebra": 208,
+    "Number Theory": 166,
+    "Arithmetic": 160,
+    "Logic": 105,
+    "Induction": 58,
+    "Inequalities": 57
+  },
+  "sources": {
+    "Custom Undergraduate Benchmark (Section 3.4)": 350,
+    "MiniF2F (Lean 4)": 250,
+    "Mathematics in Lean (MIL)": 65,
+    "NNG4 (Natural Number Game)": 56,
+    "Formal-IMO (Google DeepMind)": 33
+  },
+  "evaluation_splits": {
+    "train": 377,
+    "test": 252,
+    "valid": 125
+  },
+  "lean_compatibility": {
+    "Lean 4 Core": 460,
+    "Mathlib Required": 294
+  },
+  "revisions": {
+    "NNG4": "e32d568da864ea82931023609f6f9fff833e7db5",
+    "mathematics_in_lean": "cff01285931648054c4fe6817baed0ccd45c0372",
+    "miniF2F": "f0a20e14c1eeccd859d51bb4c2b3ee487889c303",
+    "formal-imo": "a85d84b97c8e88a352c136b1e29c355139609bea"
+  }
+}

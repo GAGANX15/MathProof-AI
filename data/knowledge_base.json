@@ -1,0 +1,142 @@
+[
+  {
+    "id": "kb_nat_add_comm",
+    "name": "Commutativity of Natural Number Addition",
+    "mathematical_statement": "For all natural numbers a and b, a + b = b + a.",
+    "domain": "Arithmetic",
+    "description": "Addition on natural numbers is commutative. In Lean 4 core, this is proved by Nat.add_comm or omega/simp.",
+    "lean_representation": "Nat.add_comm (n m : Nat) : n + m = m + n",
+    "recommended_tactics": ["exact Nat.add_comm _ _", "omega", "simp [Nat.add_comm]"],
+    "source": "Lean 4 Core (Init.Data.Nat.Basic)"
+  },
+  {
+    "id": "kb_nat_add_assoc",
+    "name": "Associativity of Natural Number Addition",
+    "mathematical_statement": "For all natural numbers a, b, c, (a + b) + c = a + (b + c).",
+    "domain": "Arithmetic",
+    "description": "Addition on natural numbers is associative. Grouping of summands does not change the sum.",
+    "lean_representation": "Nat.add_assoc (n m k : Nat) : (n + m) + k = n + (m + k)",
+    "recommended_tactics": ["exact Nat.add_assoc _ _ _", "omega", "ac_rfl"],
+    "source": "Lean 4 Core (Init.Data.Nat.Basic)"
+  },
+  {
+    "id": "kb_nat_mul_comm",
+    "name": "Commutativity of Natural Number Multiplication",
+    "mathematical_statement": "For all natural numbers a and b, a * b = b * a.",
+    "domain": "Arithmetic",
+    "description": "Multiplication on natural numbers is commutative.",
+    "lean_representation": "Nat.mul_comm (n m : Nat) : n * m = m * n",
+    "recommended_tactics": ["exact Nat.mul_comm _ _", "ring", "ac_rfl"],
+    "source": "Lean 4 Core (Init.Data.Nat.Basic)"
+  },
+  {
+    "id": "kb_nat_left_distrib",
+    "name": "Left Distributivity over Addition",
+    "mathematical_statement": "For all natural numbers a, b, c, a * (b + c) = a * b + a * c.",
+    "domain": "Algebra",
+    "description": "Multiplication distributes over addition from the left.",
+    "lean_representation": "Nat.left_distrib (n m k : Nat) : n * (m + k) = n * m + n * k",
+    "recommended_tactics": ["exact Nat.left_distrib _ _ _", "ring", "simp [Nat.left_distrib]"],
+    "source": "Lean 4 Core (Init.Data.Nat.Basic)"
+  },
+  {
+    "id": "kb_even_sum",
+    "name": "Sum of Two Even Integers is Even",
+    "mathematical_statement": "If a and b are even integers (a = 2k, b = 2m), then a + b is even (a + b = 2(k + m)).",
+    "domain": "Number Theory",
+    "description": "An integer n is even if there exists k such that n = 2 * k. Substituting a = 2*k and b = 2*m gives a + b = 2*(k + m).",
+    "lean_representation": "Even (n : Int) := Exists (fun k => n = 2 * k) or n % 2 = 0",
+    "recommended_tactics": ["omega", "rcases ha with ⟨k, hk⟩; rcases hb with ⟨m, hm⟩; exact ⟨k + m, by omega⟩"],
+    "source": "Elementary Number Theory / Mathlib Even"
+  },
+  {
+    "id": "kb_odd_sum",
+    "name": "Sum of Two Odd Integers is Even",
+    "mathematical_statement": "If a = 2k + 1 and b = 2m + 1 are odd integers, then a + b = 2(k + m + 1) is even.",
+    "domain": "Number Theory",
+    "description": "Adding two odd integers cancels the +1 remainders modulo 2, yielding an even integer.",
+    "lean_representation": "Odd (n : Int) := Exists (fun k => n = 2 * k + 1) or n % 2 = 1",
+    "recommended_tactics": ["omega", "rcases ha with ⟨k, hk⟩; rcases hb with ⟨m, hm⟩; exact ⟨k + m + 1, by omega⟩"],
+    "source": "Elementary Number Theory / Mathlib Odd"
+  },
+  {
+    "id": "kb_divisibility_add",
+    "name": "Divisibility of Linear Combinations",
+    "mathematical_statement": "If d divides a and d divides b, then d divides a + b.",
+    "domain": "Number Theory",
+    "description": "If a = d * k and b = d * m, then a + b = d * (k + m), so d divides a + b.",
+    "lean_representation": "Int.dvd_add / Nat.dvd_add",
+    "recommended_tactics": ["exact Nat.dvd_add h1 h2", "exact Int.dvd_add h1 h2"],
+    "source": "Lean 4 Core / Mathlib Divisibility"
+  },
+  {
+    "id": "kb_algebra_sq_sum",
+    "name": "Square of a Sum Identity",
+    "mathematical_statement": "For all numbers a and b, (a + b)^2 = a^2 + 2ab + b^2.",
+    "domain": "Algebra",
+    "description": "Standard binomial expansion identity proved by ring normalization.",
+    "lean_representation": "(a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2",
+    "recommended_tactics": ["ring", "nlinarith"],
+    "source": "Elementary Algebra / Mathlib ring tactic"
+  },
+  {
+    "id": "kb_algebra_diff_sq",
+    "name": "Difference of Squares Identity",
+    "mathematical_statement": "For all numbers a and b, a^2 - b^2 = (a - b)(a + b).",
+    "domain": "Algebra",
+    "description": "Factorization of difference of two squares.",
+    "lean_representation": "a ^ 2 - b ^ 2 = (a - b) * (a + b)",
+    "recommended_tactics": ["ring"],
+    "source": "Elementary Algebra / Mathlib ring tactic"
+  },
+  {
+    "id": "kb_ineq_sq_nonneg",
+    "name": "Non-negativity of Squares",
+    "mathematical_statement": "For any real or integer x, x^2 >= 0 (and if x >= 0, x * x >= 0).",
+    "domain": "Inequalities",
+    "description": "The square of any real or integer number is non-negative.",
+    "lean_representation": "sq_nonneg (a : α) : 0 ≤ a ^ 2; mul_self_nonneg (a : α) : 0 ≤ a * a",
+    "recommended_tactics": ["nlinarith", "positivity", "exact sq_nonneg _", "exact mul_nonneg hx hx"],
+    "source": "Mathlib Algebra.Order.Ring.Defs"
+  },
+  {
+    "id": "kb_ineq_triangle_nat",
+    "name": "Linear Arithmetic Inequality Reasoning",
+    "mathematical_statement": "If a <= b and b <= c, then a <= c (transitivity of <=).",
+    "domain": "Inequalities",
+    "description": "Linear inequalities over Nat, Int, and Real are transitive and decidable by omega (Nat/Int) or linarith.",
+    "lean_representation": "Nat.le_trans / le_trans",
+    "recommended_tactics": ["omega", "linarith", "exact Nat.le_trans h1 h2"],
+    "source": "Lean 4 Core / Mathlib Order"
+  },
+  {
+    "id": "kb_logic_and_comm",
+    "name": "Commutativity of Logical Conjunction",
+    "mathematical_statement": "If P and Q are true (P ∧ Q), then Q and P are true (Q ∧ P).",
+    "domain": "Logic",
+    "description": "Conjunction introduction and elimination: destructure P ∧ Q into hP and hQ, then construct ⟨hQ, hP⟩.",
+    "lean_representation": "And.comm {a b : Prop} : (a ∧ b) ↔ (b ∧ a)",
+    "recommended_tactics": ["intro ⟨hp, hq⟩; exact ⟨hq, hp⟩", "tauto", "exact And.symm h"],
+    "source": "Lean 4 Core (Init.Core)"
+  },
+  {
+    "id": "kb_logic_implication_trans",
+    "name": "Transitivity of Implication",
+    "mathematical_statement": "If P implies Q and Q implies R, then P implies R.",
+    "domain": "Logic",
+    "description": "Hypothetical syllogism in propositional logic.",
+    "lean_representation": "fun hpq hqr hp => hqr (hpq hp)",
+    "recommended_tactics": ["intro hpq hqr hp; exact hqr (hpq hp)", "tauto"],
+    "source": "Lean 4 Core (Init.Core)"
+  },
+  {
+    "id": "kb_induction_nat",
+    "name": "Mathematical Induction on Natural Numbers",
+    "mathematical_statement": "To prove P(n) for all natural numbers n, prove base case P(0) and inductive step P(k) -> P(k+1).",
+    "domain": "Arithmetic",
+    "description": "Principle of mathematical induction over Nat.",
+    "lean_representation": "induction n with | zero => ... | succ k ih => ...",
+    "recommended_tactics": ["induction n with | zero => simp | succ k ih => simp [ih]"],
+    "source": "Lean 4 Core (Init.Prelude)"
+  }
+]

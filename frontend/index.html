@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathProof AI — Understand Mathematics. Generate Proofs. Verify Results.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Collapsible Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-bg-pattern" aria-hidden="true"></div>
+      <div class="sidebar-top">
+        <div class="brand-lockup">
+          <div class="pi-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <defs>
+                <linearGradient id="piGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6366F1"/>
+                  <stop offset="100%" stop-color="#8B5CF6"/>
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="12" fill="url(#piGrad)"/>
+              <path d="M11 14H29M16 14V27C16 28.1 15.1 29 14 29M24 14V25.5C24 27.2 25.3 28.5 27 28.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">MathProof AI</span>
+            <span class="brand-sub">AI-Powered Theorem Proving</span>
+          </div>
+        </div>
+        <button class="icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn" title="Collapse Sidebar" aria-label="Collapse Sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <button class="nav-item active" data-section="home">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" data-section="library">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="nav-label">Theorem Library</span>
+        </button>
+        <button class="nav-item" data-section="history">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span class="nav-label">Proof History</span>
+        </button>
+        <button class="nav-item" data-section="performance">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <span class="nav-label">Model Performance</span>
+        </button>
+        <button class="nav-item" data-section="about">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span class="nav-label">About Project</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="env-badge" id="sidebar-lean-status">
+          <span class="dot"></span>
+          <span class="env-text">Lean: Checking...</span>
+        </div>
+        <div class="env-badge" id="sidebar-ai-status">
+          <span class="dot dot-indigo"></span>
+          <span class="env-text">Mode: Checking...</span>
+        </div>
+        <div class="uni-meta">
+          <strong>GLA University, Mathura</strong>
+          <span>JOVAC Project 2026–2027</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop hidden" id="sidebar-backdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <!-- Top Utility Bar -->
+      <header class="utility-bar">
+        <div class="utility-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <span class="tagline-pill">Understand Mathematics. Generate Proofs. Verify Results.</span>
+        </div>
+        <div class="utility-right">
+          <button class="theme-toggle" id="theme-toggle-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Dark/Light Theme">
+            <span class="theme-icon" id="theme-icon">🌙</span>
+            <span id="theme-label">Dark Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- ==================== 1. HOME ==================== -->
+        <section id="section-home" class="page-section active">
+          <!-- Hero Banner -->
+          <div class="hero-banner">
+            <svg class="hero-svg-bg" viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 170 Q 180 70 390 140 T 800 90 L 800 220 L 0 220 Z" fill="rgba(255,255,255,0.06)"/>
+              <path d="M0 130 Q 250 190 500 90 T 800 130" stroke="rgba(255,255,255,0.16)" stroke-width="2" fill="none"/>
+              <text x="650" y="75" fill="rgba(255,255,255,0.12)" font-size="68" font-family="serif">π</text>
+              <text x="720" y="155" fill="rgba(255,255,255,0.10)" font-size="48" font-family="serif">∀</text>
+              <text x="580" y="160" fill="rgba(255,255,255,0.10)" font-size="44" font-family="serif">∑n</text>
+            </svg>
+            <div class="hero-content">
+              <span class="hero-chip">AI-Powered Mathematical Reasoning</span>
+              <h1>Mathematics, Proven by AI.</h1>
+              <p>Explore mathematical reasoning, generate step-by-step proofs, and verify results using Lean 4.</p>
+            </div>
+          </div>
+
+          <!-- 4 Live Statistics Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div class="kpi-meta">
+                <span class="kpi-label">Total Theorems in Dataset</span>
+                <strong class="kpi-value" id="kpi-dataset">—</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="kpi-meta">
+                <span class="kpi-label">Successfully Verified Proofs</span>
+                <strong class="kpi-value" id="kpi-verified">—</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+              </div>
+              <div class="kpi-meta">
+                <span class="kpi-label">Proof Success Rate</span>
+                <strong class="kpi-value" id="kpi-rate">—</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="kpi-meta">
+                <span class="kpi-label">Avg Proof Generation Time</span>
+                <strong class="kpi-value" id="kpi-time">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Theorem Generator Card -->
+          <div class="glass-card generator-card">
+            <div class="card-head">
+              <div>
+                <h2>Generate a Mathematical Proof</h2>
+                <p class="muted">Enter a mathematical theorem and let MathProof AI explore and formally verify its proof.</p>
+              </div>
+              <div class="diff-pills" role="group" aria-label="Difficulty Selector">
+                <button class="diff-pill active" data-difficulty="Basic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  <span>Basic</span>
+                </button>
+                <button class="diff-pill" data-difficulty="Intermediate">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                  <span>Intermediate</span>
+                </button>
+                <button class="diff-pill" data-difficulty="Advanced">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+                  <span>Advanced</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="textarea-wrap">
+              <textarea id="theorem-input" rows="3" maxlength="2000" placeholder="Prove that the sum of two even integers is even."></textarea>
+              <div class="textarea-footer">
+                <span class="shortcut-hint">Tip: Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> or <kbd>⌘</kbd>+<kbd>Enter</kbd> to submit</span>
+                <span class="char-counter" id="char-counter">0 / 2000</span>
+              </div>
+            </div>
+
+            <div class="generator-actions">
+              <div class="btn-group">
+                <button class="btn-gradient" id="generate-proof-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4 10.7l5.8-1.9L12 3z"/></svg>
+                  <span>Generate &amp; Verify Proof</span>
+                </button>
+                <button class="btn-soft" id="clear-btn">Clear</button>
+              </div>
+            </div>
+
+            <details class="adv-panel">
+              <summary>Advanced Settings</summary>
+              <div class="adv-grid">
+                <div class="field">
+                  <label for="input-mode-select">Input Mode</label>
+                  <select id="input-mode-select">
+                    <option value="auto">Auto-Detect</option>
+                    <option value="natural_language">Natural Language</option>
+                    <option value="formal">Lean 4 Formal Syntax</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="domain-select">Mathematical Domain</label>
+                  <select id="domain-select">
+                    <option value="Auto">Auto-Detect (ML)</option>
+                    <option value="Arithmetic">Arithmetic</option>
+                    <option value="Algebra">Algebra</option>
+                    <option value="Number Theory">Number Theory</option>
+                    <option value="Inequalities">Inequalities</option>
+                    <option value="Logic">Logic</option>
+                    <option value="Induction">Induction</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="attempts-input">Max Attempts (1–5)</label>
+                  <input type="number" id="attempts-input" min="1" max="5" value="3" />
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Interactive Loading Experience -->
+          <div id="loading-panel" class="glass-card loading-card hidden">
+            <div class="loading-head">
+              <div class="spinner-ring"></div>
+              <div>
+                <h3>Proving &amp; Formally Verifying...</h3>
+                <p class="muted">Running NLP, FAISS retrieval, and Lean 4 verification (<span id="elapsed-timer">0.0s</span>)</p>
+              </div>
+            </div>
+            <div class="indeterminate-bar"><div class="indeterminate-fill"></div></div>
+            <div class="pipeline-stages">
+              <span class="stage-chip">1. Understanding theorem</span>
+              <span class="stage-chip">2. Formalizing statement</span>
+              <span class="stage-chip">3. Retrieving knowledge</span>
+              <span class="stage-chip">4. Generating candidates</span>
+              <span class="stage-chip">5. Verifying with Lean 4</span>
+              <span class="stage-chip">6. Preparing explanation</span>
+            </div>
+          </div>
+
+          <!-- Friendly Error Banner -->
+          <div id="error-banner" class="error-banner hidden"></div>
+
+          <!-- Proof Result Empty State -->
+          <div id="result-empty-state" class="glass-card empty-state">
+            <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
+              <circle cx="60" cy="40" r="28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.35"/>
+              <text x="48" y="49" fill="currentColor" font-size="28" font-family="serif" opacity="0.55">∀</text>
+            </svg>
+            <h3>Ready to Prove Your First Theorem</h3>
+            <p class="muted">Enter a mathematical statement above or pick an example below to see a step-by-step proof with Lean 4 verification.</p>
+          </div>
+
+          <!-- Proof Result Panel -->
+          <div id="proof-result-panel" class="glass-card result-panel hidden">
+            <div class="result-header">
+              <div class="result-badges">
+                <span class="tag tag-indigo" id="res-category">—</span>
+                <span class="tag tag-neutral" id="res-difficulty">—</span>
+                <span class="tag tag-neutral" id="res-time-badge">—</span>
+              </div>
+              <span id="res-status-badge" class="status-badge">—</span>
+            </div>
+
+            <h2 class="result-title" id="res-theorem-title">—</h2>
+
+            <div class="given-prove-grid">
+              <div class="gp-box">
+                <span class="gp-label">Given</span>
+                <p id="res-given">—</p>
+              </div>
+              <div class="gp-box">
+                <span class="gp-label">To Prove</span>
+                <p id="res-to-prove">—</p>
+              </div>
+            </div>
+
+            <!-- Vertical Step-by-Step Timeline -->
+            <div class="timeline-section">
+              <div class="timeline-head">
+                <h4>Step-by-Step Proof</h4>
+                <span class="small-muted" id="res-approach">—</span>
+              </div>
+              <div class="proof-timeline" id="res-steps"></div>
+            </div>
+
+            <div class="conclusion-banner">
+              <strong>Conclusion:</strong> <span id="res-conclusion">—</span>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn-soft" id="copy-proof-btn">Copy Proof</button>
+              <button class="btn-soft" id="download-proof-btn">Download Proof (.md)</button>
+              <button class="btn-soft" id="jump-lean-btn">View Formal Lean Proof</button>
+              <button class="btn-gradient btn-sm" id="try-another-btn">Try Another Theorem</button>
+            </div>
+
+            <!-- Technical Details Accordions -->
+            <div class="accordions" id="technical-accordions">
+              <details id="acc-lean-proof">
+                <summary>Formal Lean 4 Proof</summary>
+                <div class="acc-content">
+                  <div class="acc-top-row">
+                    <span class="small-muted" id="res-formal-note"></span>
+                    <button class="btn-soft btn-xs" id="copy-lean-btn">Copy Code</button>
+                  </div>
+                  <p class="code-label">Formal Proposition</p>
+                  <pre class="code-block" id="res-formal"></pre>
+                  <p class="code-label">Generated Lean 4 Proof</p>
+                  <pre class="code-block" id="res-lean-code"></pre>
+                </div>
+              </details>
+
+              <details>
+                <summary>Retrieved Mathematical Knowledge</summary>
+                <div class="acc-content">
+                  <p class="small-muted" style="margin-bottom:0.65rem;">
+                    Retriever: <strong id="res-retriever-method">—</strong> (similarity scores indicate semantic relevance, not mathematical correctness).
+                  </p>
+                  <div id="res-retrieval-list" class="retrieval-list"></div>
+                </div>
+              </details>
+
+              <details>
+                <summary>AI Reasoning and Proof Strategy</summary>
+                <div class="acc-content">
+                  <p><strong>Execution Mode:</strong> <span id="res-mode">—</span></p>
+                  <p><strong>Domain Classifier:</strong> <span id="res-domain-method">—</span></p>
+                  <p><strong>Selected Strategy:</strong> <span id="res-strategy-text">—</span></p>
+                </div>
+              </details>
+
+              <details>
+                <summary>Verification Attempts (<span id="res-attempt-count">0</span>)</summary>
+                <div class="acc-content">
+                  <div id="res-attempts-timeline" class="attempts-timeline"></div>
+                </div>
+              </details>
+
+              <details>
+                <summary>Execution Details</summary>
+                <div class="acc-content">
+                  <p><strong>Lean Environment:</strong> <span id="res-lean-env">—</span></p>
+                  <p><strong>Total Processing Time:</strong> <span id="res-exec-time">—</span></p>
+                  <p><strong>Formalizer Method:</strong> <span id="res-form-method">—</span></p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Explore Mathematics (Example Cards) -->
+          <div class="explore-section">
+            <div class="section-title-row">
+              <div>
+                <h2>Explore Mathematics</h2>
+                <p class="muted">Start with an example or challenge yourself with a new theorem (<span id="examples-diff-label">Basic</span>).</p>
+              </div>
+            </div>
+            <div class="examples-grid" id="examples-grid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. THEOREM LIBRARY ==================== -->
+        <section id="section-library" class="page-section">
+          <div class="glass-card">
+            <div class="page-header-row">
+              <div>
+                <h1>Discover Mathematical Theorems</h1>
+                <p class="muted">Browse <span id="lib-total-count">—</span> real theorems from NNG4, Mathematics in Lean, MiniF2F, Formal-IMO, and the Undergraduate Benchmark.</p>
+              </div>
+              <div class="btn-group">
+                <button class="btn-soft btn-sm" id="lib-view-toggle">List View</button>
+                <a class="btn-gradient btn-sm" href="/api/dataset/download" download>Download CSV</a>
+              </div>
+            </div>
+
+            <div class="library-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" id="library-search" placeholder="Search theorems by name, statement, or expression..." />
+              </div>
+              <div class="filter-row">
+                <div class="diff-pills small-pills" id="lib-diff-tabs">
+                  <button class="lib-diff-btn active" data-difficulty="Basic">Basic</button>
+                  <button class="lib-diff-btn" data-difficulty="Intermediate">Intermediate</button>
+                  <button class="lib-diff-btn" data-difficulty="Advanced">Advanced</button>
+                  <button class="lib-diff-btn" data-difficulty="All">All</button>
+                </div>
+                <select id="library-domain-filter">
+                  <option value="All">All Categories</option>
+                  <option value="Arithmetic">Arithmetic</option>
+                  <option value="Algebra">Algebra</option>
+                  <option value="Number Theory">Number Theory</option>
+                  <option value="Logic">Logic</option>
+                  <option value="Induction">Induction</option>
+                  <option value="Inequalities">Inequalities</option>
+                </select>
+                <select id="library-source-filter">
+                  <option value="All">All Sources</option>
+                  <option value="Custom Undergraduate Benchmark (Section 3.4)">Undergraduate Benchmark</option>
+                  <option value="NNG4 (Natural Number Game)">NNG4</option>
+                  <option value="Mathematics in Lean (MIL)">Mathematics in Lean</option>
+                  <option value="MiniF2F (Lean 4)">MiniF2F</option>
+                  <option value="Formal-IMO (Google DeepMind)">Formal-IMO</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="library-cards-grid" class="library-grid"></div>
+
+            <div class="pagination-bar">
+              <span class="small-muted" id="lib-page-info">Showing 0–0</span>
+              <div class="btn-group">
+                <button class="btn-soft btn-sm" id="lib-prev-btn">Previous</button>
+                <button class="btn-soft btn-sm" id="lib-next-btn">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. PROOF HISTORY ==================== -->
+        <section id="section-history" class="page-section">
+          <div class="glass-card">
+            <div class="page-header-row">
+              <div>
+                <h1>Proof History</h1>
+                <p class="muted">Persistent SQLite audit log of all theorem submissions and Lean 4 verification attempts.</p>
+              </div>
+              <button class="btn-soft btn-sm" id="refresh-history-btn">Refresh</button>
+            </div>
+
+            <div class="history-summary-pills">
+              <span class="tag tag-neutral">Total: <strong id="hist-total">0</strong></span>
+              <span class="tag tag-green">Verified: <strong id="hist-verified">0</strong></span>
+              <span class="tag tag-red">Unsuccessful: <strong id="hist-failed">0</strong></span>
+            </div>
+
+            <div class="library-toolbar" style="margin-top:1rem;">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" id="history-search" placeholder="Search history..." />
+              </div>
+              <div class="filter-row">
+                <select id="history-status-filter">
+                  <option value="All">All Statuses</option>
+                  <option value="VERIFIED">Verified</option>
+                  <option value="NOT VERIFIED">Not Verified</option>
+                  <option value="FLAGGED">Flagged Legacy Bugs</option>
+                </select>
+                <select id="history-diff-filter">
+                  <option value="All">All Difficulties</option>
+                  <option value="Basic">Basic</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+                <select id="history-sort">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="history-empty-state" class="empty-state hidden">
+              <h3>No Matching History Records</h3>
+              <p class="muted">Try clearing filters or submit a theorem from the Home page.</p>
+            </div>
+
+            <div class="table-wrap">
+              <table class="modern-table">
+                <thead>
+                  <tr>
+                    <th>Theorem</th>
+                    <th>Category</th>
+                    <th>Difficulty</th>
+                    <th>Status</th>
+                    <th>Attempts</th>
+                    <th>Time</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. MODEL PERFORMANCE ==================== -->
+        <section id="section-performance" class="page-section">
+          <div class="glass-card">
+            <div class="page-header-row">
+              <div>
+                <h1>AI Model Performance &amp; Analytics</h1>
+                <p class="muted">Genuine empirical metrics from SQLite submissions, ML classifier evaluation, and 3-tier held-out benchmarks.</p>
+              </div>
+              <button class="btn-gradient btn-sm" id="run-eval-btn">Run 3-Tier Benchmark</button>
+            </div>
+
+            <div class="kpi-grid perf-kpis">
+              <div class="kpi-card"><div class="kpi-meta"><span class="kpi-label">Proof Success Rate (Bench)</span><strong class="kpi-value" id="perf-bench-rate">—</strong></div></div>
+              <div class="kpi-card"><div class="kpi-meta"><span class="kpi-label">Pass@1 / Pass@3</span><strong class="kpi-value" id="perf-passk">—</strong></div></div>
+              <div class="kpi-card"><div class="kpi-meta"><span class="kpi-label">Classifier Acc (Weak Labels)</span><strong class="kpi-value" id="perf-clf-acc">—</strong></div></div>
+              <div class="kpi-card"><div class="kpi-meta"><span class="kpi-label">Avg Proof Time</span><strong class="kpi-value" id="perf-avg-time">—</strong></div></div>
+              <div class="kpi-card"><div class="kpi-meta"><span class="kpi-label">Dataset Records</span><strong class="kpi-value" id="perf-ds-total">—</strong></div></div>
+              <div class="kpi-card"><div class="kpi-meta"><span class="kpi-label">Verification Environment</span><strong class="kpi-value small-val" id="perf-lean">—</strong></div></div>
+              <div class="kpi-card"><div class="kpi-meta"><span class="kpi-label">Current AI Mode</span><strong class="kpi-value small-val" id="perf-ai-mode">—</strong></div></div>
+              <div class="kpi-card"><div class="kpi-meta"><span class="kpi-label">Submissions (Ver / Total)</span><strong class="kpi-value small-val" id="perf-subs">—</strong></div></div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="glass-card chart-card"><h3>Verification Outcomes (Submissions)</h3><canvas id="chartOutcomes"></canvas></div>
+            <div class="glass-card chart-card"><h3>Dataset Difficulty Distribution</h3><canvas id="chartDiff"></canvas></div>
+            <div class="glass-card chart-card"><h3>Mathematical Domains</h3><canvas id="chartDomains"></canvas></div>
+            <div class="glass-card chart-card"><h3>Benchmark Success Rate by Difficulty</h3><canvas id="chartBench"></canvas></div>
+            <div class="glass-card chart-card"><h3>Recent Proof Generation Times (s)</h3><canvas id="chartTimes"></canvas></div>
+            <div class="glass-card chart-card">
+              <h3>Classifier Confusion Matrix (Weak Labels)</h3>
+              <p class="small-muted" style="margin-bottom:0.5rem;">TF-IDF + Logistic Regression on weak rule-derived domain labels (not proof accuracy).</p>
+              <div class="table-wrap" id="confusion-matrix-wrap"></div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3>Environment &amp; Honest Limitations</h3>
+            <p class="muted" id="perf-env-note" style="margin-top:0.4rem;">—</p>
+            <div class="table-wrap" style="margin-top:0.85rem;">
+              <table class="modern-table">
+                <thead>
+                  <tr><th>Tier</th><th>Sample</th><th>Lean Core Compatible</th><th>Verified</th><th>Success Rate</th><th>Pass@1</th><th>Pass@3</th><th>Avg Time</th></tr>
+                </thead>
+                <tbody id="eval-tier-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3>Seen vs. Unseen Theorem Evaluation</h3>
+            <p class="small-muted" style="margin-top:0.35rem;">Tests genuinely unseen theorems absent from the 754-record dataset to verify generalization rather than memorization.</p>
+            <div class="kpi-grid" style="margin-top:0.85rem;">
+              <div class="kpi-card"><div class="kpi-meta"><span class="kpi-label">Seen Basic Benchmark</span><strong class="kpi-value" id="unseen-seen-basic">—</strong></div></div>
+              <div class="kpi-card"><div class="kpi-meta"><span class="kpi-label">Unseen NL Formalization</span><strong class="kpi-value" id="unseen-form-rate">—</strong></div></div>
+              <div class="kpi-card"><div class="kpi-meta"><span class="kpi-label">Unseen Valid Proof Rate</span><strong class="kpi-value" id="unseen-proof-rate">—</strong></div></div>
+              <div class="kpi-card"><div class="kpi-meta"><span class="kpi-label">Unseen Pass@1 / Pass@3</span><strong class="kpi-value" id="unseen-passk">—</strong></div></div>
+            </div>
+            <div class="table-wrap" style="margin-top:0.85rem;">
+              <table class="modern-table">
+                <thead>
+                  <tr><th>Unseen Statement</th><th>In Dataset?</th><th>Formalized</th><th>Status</th><th>Attempts</th><th>Time</th></tr>
+                </thead>
+                <tbody id="unseen-eval-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. ABOUT PROJECT ==================== -->
+        <section id="section-about" class="page-section">
+          <div class="glass-card">
+            <span class="hero-chip" style="background:rgba(99,102,241,0.12);color:var(--indigo);">JOVAC Project Report Alignment</span>
+            <h1 style="margin-top:0.5rem;">Mathematical Theorem Prover AI</h1>
+            <p class="muted">An AI-Based Automated Mathematical Proof Generation and Verification System</p>
+
+            <div class="about-meta-grid">
+              <div class="about-box"><span>Student</span><strong>Gagan Rajoria</strong></div>
+              <div class="about-box"><span>University Roll No.</span><strong>2415500176</strong></div>
+              <div class="about-box"><span>Course &amp; Semester</span><strong>B.Tech CSE (AI &amp; ML) — 5th Sem</strong></div>
+              <div class="about-box"><span>Faculty Mentor</span><strong>Anushka Shukla Ma'am</strong></div>
+              <div class="about-box"><span>University</span><strong>GLA University, Mathura</strong></div>
+              <div class="about-box"><span>Session &amp; Date</span><strong>2026–2027 | 10/12/2026</strong></div>
+            </div>
+
+            <div class="about-two-col">
+              <div>
+                <h3>Project Objective</h3>
+                <p class="muted">Combine NLP formalization, semantic lemma retrieval, and automated proof search with deterministic Lean 4 kernel verification so only machine-checked proofs receive a VERIFIED status.</p>
+              </div>
+              <div>
+                <h3>Problem Statement</h3>
+                <p class="muted">Standalone LLMs hallucinate algebraic steps and lack formal soundness, while standalone Lean 4 requires manual tactic scripting. MathProof AI bridges both with an automated generate-verify-refine loop.</p>
+              </div>
+            </div>
+
+            <h3 style="margin-top:1.5rem;">System Architecture &amp; Error Feedback Loop</h3>
+            <div class="arch-diagram">
+              <div class="arch-node">User Input</div><span class="arch-arrow">→</span>
+              <div class="arch-node">NLP Parser</div><span class="arch-arrow">→</span>
+              <div class="arch-node">Formalization</div><span class="arch-arrow">→</span>
+              <div class="arch-node">FAISS Retrieval</div><span class="arch-arrow">→</span>
+              <div class="arch-node arch-accent">Proof Generation</div><span class="arch-arrow">→</span>
+              <div class="arch-node arch-green">Lean 4 Kernel</div><span class="arch-arrow">→</span>
+              <div class="arch-node">Explanation</div>
+            </div>
+            <div class="arch-feedback-note">↺ On verification failure, Lean 4 compiler diagnostics feed back into Proof Generation (up to 3–5 bounded attempts).</div>
+
+            <h3 style="margin-top:1.5rem;">Technology Stack</h3>
+            <div class="tech-grid">
+              <div class="tech-card"><strong>Python 3.15</strong><span>Core orchestration &amp; scripts</span></div>
+              <div class="tech-card"><strong>FastAPI</strong><span>REST APIs &amp; static serving</span></div>
+              <div class="tech-card"><strong>Lean 4 (v4.36.0)</strong><span>Formal verification kernel</span></div>
+              <div class="tech-card"><strong>Scikit-learn</strong><span>TF-IDF + Logistic Regression</span></div>
+              <div class="tech-card"><strong>Sentence Transformers</strong><span>all-MiniLM-L6-v2 embeddings</span></div>
+              <div class="tech-card"><strong>FAISS</strong><span>IndexFlatIP semantic search</span></div>
+              <div class="tech-card"><strong>SQLite</strong><span>Audit &amp; proof history DB</span></div>
+              <div class="tech-card"><strong>Chart.js &amp; PyTest</strong><span>Analytics &amp; 41+ automated tests</span></div>
+            </div>
+
+            <h3 style="margin-top:1.5rem;">Dataset Sources &amp; Limitations</h3>
+            <p class="muted">
+              Unified 754-record dataset combining NNG4 (56), Mathematics in Lean (65), Custom Undergraduate Benchmark (350), MiniF2F (250), and Formal-IMO (33).
+              Runs in Lean 4 Core offline mode without paid LLM keys or full Mathlib4 cache; Mathlib-dependent theorems are transparently marked <code>UNSUPPORTED ENVIRONMENT</code>.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay hidden" id="detail-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Details</h3>
+        <button class="icon-btn" id="modal-close-btn" aria-label="Close Modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

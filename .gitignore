@@ -1,0 +1,32 @@
+# Environment variables
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Data & Models (raw downloads can be large; processed/models can be regenerated)
+data/raw/
+models/*.joblib
+models/*.npy
+models/*.npz
+
+# Database & Logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Backups & Submission Archives
+backups/
+*.zip
+
+# Lean build artifacts
+lean_project/.lake/
+lean_project/build/
+
+# OS
+.DS_Store

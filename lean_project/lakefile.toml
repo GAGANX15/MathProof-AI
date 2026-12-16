@@ -1,0 +1,6 @@
+name = "theorem_prover_lean"
+version = "0.1.0"
+defaultTargets = ["TheoremProverLean"]
+
+[[lean_lib]]
+name = "TheoremProverLean"

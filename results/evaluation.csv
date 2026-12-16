@@ -1,0 +1,31 @@
+problem_id,theorem_name,domain,difficulty,dataset_split,lean_compatibility,verification_status,attempts,time_taken,execution_mode,lean_mode
+THM_0166,ug_arith_045,Arithmetic,Basic,test,Lean 4 Core,VERIFIED,1,5.24,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0326,ug_nt_005,Number Theory,Basic,test,Lean 4 Core,VERIFIED,1,1.878,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0371,ug_nt_050,Number Theory,Basic,test,Lean 4 Core,VERIFIED,1,1.787,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0131,ug_arith_010,Arithmetic,Basic,test,Lean 4 Core,VERIFIED,1,2.507,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0341,ug_nt_020,Number Theory,Basic,test,Lean 4 Core,VERIFIED,1,3.562,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0030,nng4_mul_left_cancel,Arithmetic,Basic,test,Lean 4 Core,NOT VERIFIED,3,6.21,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0156,ug_arith_035,Arithmetic,Basic,test,Lean 4 Core,VERIFIED,1,2.587,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0451,ug_ind_030,Induction,Basic,test,Lean 4 Core,VERIFIED,1,2.031,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0020,nng4_add_mul,Arithmetic,Basic,test,Lean 4 Core,NOT VERIFIED,3,6.315,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0241,ug_alg_020,Algebra,Basic,test,Lean 4 Core,VERIFIED,2,4.229,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0604,mathd_algebra_209,Algebra,Intermediate,test,Mathlib Required,NOT VERIFIED,3,4.663,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0608,mathd_algebra_33,Algebra,Intermediate,test,Mathlib Required,NOT VERIFIED,3,5.588,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0081,mil_c02_basics_solutions_s03_using_theorems_and_lemmas_2,Inequalities,Intermediate,test,Lean 4 Core,NOT VERIFIED,3,5.634,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0625,mathd_algebra_320,Number Theory,Intermediate,test,Mathlib Required,NOT VERIFIED,3,6.501,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0376,ug_logic_005,Logic,Intermediate,test,Lean 4 Core,VERIFIED,1,2.088,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0635,mathd_numbertheory_353,Number Theory,Intermediate,test,Mathlib Required,NOT VERIFIED,3,4.082,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0648,mathd_algebra_188,Algebra,Intermediate,test,Mathlib Required,NOT VERIFIED,3,4.568,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0111,mil_my_lemma4,Inequalities,Intermediate,test,Mathlib Required,NOT VERIFIED,3,7.943,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0682,numbertheory_2pownm1prime_nprime,Number Theory,Advanced,test,Mathlib Required,NOT VERIFIED,3,7.155,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0598,numbertheory_4x3m7y3neq2003,Number Theory,Advanced,test,Mathlib Required,NOT VERIFIED,3,6.392,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0655,imo_1982_p1,Logic,Advanced,test,Mathlib Required,NOT VERIFIED,3,6.266,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0684,amc12a_2013_p4,Algebra,Advanced,test,Mathlib Required,NOT VERIFIED,3,4.68,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0645,algebra_apbmpcneq0_aeq0anbeq0anceq0,Logic,Advanced,test,Mathlib Required,NOT VERIFIED,3,4.363,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0677,algebra_abpbcpcageq3_sumaonsqrtapbgeq3onsqrt2,Logic,Advanced,test,Mathlib Required,NOT VERIFIED,3,4.595,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0616,imo_1960_p2,Logic,Advanced,test,Mathlib Required,NOT VERIFIED,3,4.356,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0746,imo_1969_p5,Logic,Advanced,test,Mathlib Required,NOT VERIFIED,3,4.086,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0606,imo_1983_p6,Logic,Advanced,test,Mathlib Required,NOT VERIFIED,3,4.217,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0619,imoshortlist_2007_algebra_p6,Inequalities,Advanced,test,Mathlib Required,NOT VERIFIED,3,9.044,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0725,imo_1961_p1,Algebra,Advanced,test,Mathlib Required,NOT VERIFIED,3,7.528,Offline AI-assisted Proof Search,Lean 4 Core
+THM_0693,amc12_2000_p12,Inequalities,Advanced,test,Mathlib Required,NOT VERIFIED,3,5.407,Offline AI-assisted Proof Search,Lean 4 Core

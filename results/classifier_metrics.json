@@ -1,0 +1,120 @@
+{
+  "model_type": "TF-IDF + LogisticRegression",
+  "label_note": "Evaluated on weak rule-based domain labels (not manually verified ground truth).",
+  "total_samples": 754,
+  "train_samples": 603,
+  "test_samples": 151,
+  "classes": [
+    "Algebra",
+    "Arithmetic",
+    "Induction",
+    "Inequalities",
+    "Logic",
+    "Number Theory"
+  ],
+  "accuracy": 0.8278,
+  "precision_weighted": 0.8661,
+  "recall_weighted": 0.8278,
+  "f1_weighted": 0.8357,
+  "confusion_matrix": [
+    [
+      29,
+      0,
+      0,
+      8,
+      2,
+      3
+    ],
+    [
+      0,
+      30,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      12,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      9,
+      2,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      2,
+      15,
+      3
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      1,
+      30
+    ]
+  ],
+  "classification_report": {
+    "Algebra": {
+      "precision": 0.9666666666666667,
+      "recall": 0.6904761904761905,
+      "f1-score": 0.8055555555555556,
+      "support": 42.0
+    },
+    "Arithmetic": {
+      "precision": 0.967741935483871,
+      "recall": 0.9375,
+      "f1-score": 0.9523809523809523,
+      "support": 32.0
+    },
+    "Induction": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "Inequalities": {
+      "precision": 0.42857142857142855,
+      "recall": 0.8181818181818182,
+      "f1-score": 0.5625,
+      "support": 11.0
+    },
+    "Logic": {
+      "precision": 0.7142857142857143,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.7142857142857143,
+      "support": 21.0
+    },
+    "Number Theory": {
+      "precision": 0.8333333333333334,
+      "recall": 0.9090909090909091,
+      "f1-score": 0.8695652173913043,
+      "support": 33.0
+    },
+    "accuracy": 0.8278145695364238,
+    "macro avg": {
+      "precision": 0.8184331797235022,
+      "recall": 0.8449224386724388,
+      "f1-score": 0.8173812399355879,
+      "support": 151.0
+    },
+    "weighted avg": {
+      "precision": 0.8661061433759576,
+      "recall": 0.8278145695364238,
+      "f1-score": 0.8357130859830255,
+      "support": 151.0
+    }
+  }
+}
