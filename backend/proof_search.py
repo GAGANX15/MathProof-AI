@@ -192,21 +192,43 @@ def generate_offline_candidates(
         elif body.count("→") >= 3:
             add_candidate(f"intro {v_intro} hpq hqr hp\nexact hqr (hpq hp)", "Dynamic Hypothetical Syllogism (Implication Transitivity)")
 
-    # 6. Multiplicative / Additive Identities & Nat Associativity
+    # 6. Multiplicative / Additive Identities, Commutativity & Associativity
     if "* 0 = 0" in s:
         add_candidate("intro a; simp", "Multiplicative Zero Property")
     if "* 1 =" in s or "+ 0 =" in s:
         add_candidate("intro a; simp", "Identity Element Property")
+    if domain != "Logic" and ": Nat," in s and "=" in body and len(vars_list) == 2:
+        v_intro = " ".join(vars_list)
+        if "+" in body and "*" not in body:
+            add_candidate(f"intro {v_intro}\nexact Nat.add_comm {v_intro}", "Commutativity of Nat Addition")
+        elif "*" in body and "+" not in body:
+            add_candidate(f"intro {v_intro}\nexact Nat.mul_comm {v_intro}", "Commutativity of Nat Multiplication")
     if ": Nat," in s and "*" in body and "=" in body and len(vars_list) == 3:
         add_candidate(f"intro {' '.join(vars_list)}; exact Nat.mul_assoc {' '.join(vars_list)}", "Associativity of Nat Multiplication")
     if ": Int," in s and "*" in body and "+" in body and "=" in body and len(vars_list) == 3:
         add_candidate(f"intro {' '.join(vars_list)}; exact Int.mul_add {' '.join(vars_list)}", "Distributivity over Int")
+
+    # If domain is explicitly Logic on a non-Prop goal, try Logic tactics first before algebraic/retrieval fallbacks
+    if domain == "Logic" and ": Prop," not in s:
+        for tac, desc in CORE_DOMAIN_TACTICS["Logic"]:
+            add_candidate(tac, desc)
 
     # 7. Retrieval-Guided Tactics from Knowledge Base
     for item in retrieved_items[:3]:
         for tac in item.get("recommended_tactics", []):
             if not mathlib_available and any(m in tac for m in ["ring", "linarith", "nlinarith", "norm_num", "positivity", "tauto", "aesop"]):
                 continue
+            if "mul_" in tac and "*" not in body:
+                continue
+            if "add_" in tac and "+" not in body:
+                continue
+            if vars_list and not tac.lstrip().startswith("intro"):
+                v_intro = " ".join(vars_list)
+                if tac.strip().endswith(" _ _" * (len(vars_list) // 2)) and tac.count(" _") == len(vars_list):
+                    base_tac = tac.rsplit(" _", len(vars_list))[0]
+                    add_candidate(f"intro {v_intro}\n{base_tac} {v_intro}", f"Retrieval-Guided Tactic ({item.get('title', 'KB')})")
+                    continue
+                add_candidate(f"intro {v_intro}\n{tac}", f"Retrieval-Guided Tactic ({item.get('title', 'KB')})")
             add_candidate(tac, f"Retrieval-Guided Tactic ({item.get('title', 'KB')})")
 
     # 8. Mathlib Tactics if available
@@ -216,6 +238,8 @@ def generate_offline_candidates(
 
     # 9. Core Domain & General Fallbacks
     for tac, desc in CORE_DOMAIN_TACTICS.get(domain, CORE_DOMAIN_TACTICS["Arithmetic"]):
+        if vars_list and tac in {"ac_rfl", "rfl", "simp", "omega"}:
+            add_candidate(f"intro {' '.join(vars_list)}\n{tac}", desc)
         add_candidate(tac, desc)
 
     for tac, desc in [
