@@ -2,7 +2,7 @@ services:
   - type: web
     name: mathproof-ai
     runtime: docker
-    branch: deploy/render
+    branch: main
     plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
