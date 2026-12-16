@@ -26,7 +26,7 @@ jobs:
 
       - name: Install Lean 4 via Elan
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain stable
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
       - name: Build classifier and TF-IDF retrieval index
@@ -36,7 +36,8 @@ jobs:
 
       - name: Run PyTest suite with isolated SQLite DB
         env:
+          PYTHONPATH: ${{ github.workspace }}
           MATHPROOF_DB_PATH: ${{ runner.temp }}/ci_test_theorem_prover.db
           HF_HUB_OFFLINE: "1"
         run: |
-          pytest tests/ -v
+          python -m pytest tests/ -v
